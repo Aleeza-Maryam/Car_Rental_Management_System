@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Car Brands Explorer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/styles.css') }}" />
+</head>
+<body class="explorecar">
+
+<div class="bodyexplore">
+  <div class="brand-container">
+    <h2>Explore Car Companies</h2>
+    
+    <!-- Optional search box -->
+    <div class="search-container">
+      <input type="text" class="search-box" placeholder="Search car brands...">
+      <div class="search-icon">
+        <i class="fas fa-search"></i>
+      </div>
+    </div>
+    
+    <div class="brand-grid">
+      <a href="{{ url_for('browse_by_company', company_name='Toyota') }}" class="brand-box toyota">
+        <div class="brand-name">Toyota</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Honda') }}" class="brand-box honda">
+        <div class="brand-name">Honda</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Mercedes') }}" class="brand-box mercedes">
+        <div class="brand-name">Mercedes</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='BMW') }}" class="brand-box bmw">
+        <div class="brand-name">BMW</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Porche') }}" class="brand-box porsche">
+        <div class="brand-name">Porsche</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='KIA') }}" class="brand-box kia">
+        <div class="brand-name">KIA</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Koenigsegg') }}" class="brand-box koenigsegg">
+        <div class="brand-name">Koenigsegg</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Ferrari') }}" class="brand-box ferrari">
+        <div class="brand-name">Ferrari</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Audi') }}" class="brand-box audi">
+        <div class="brand-name">Audi</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Jaguar') }}" class="brand-box jaguar">
+        <div class="brand-name">Jaguar</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Nissan') }}" class="brand-box nissan">
+        <div class="brand-name">Nissan</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='suzuki') }}" class="brand-box suzuki">
+        <div class="brand-name">Suzuki</div>
+      </a>
+      <a href="{{ url_for('browse_by_company', company_name='Hyundai') }}" class="brand-box hyundai">
+        <div class="brand-name">Hyundai</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© 2025 Premium Car Brands Explorer | DREAM WHEELS</p>
+</div>
+
+<script>
+  // Simple search functionality
+  document.querySelector('.search-box').addEventListener('keyup', function() {
+    const searchTerm = this.value.toLowerCase();
+    document.querySelectorAll('.brand-box').forEach(box => {
+      const brandName = box.querySelector('.brand-name').textContent.toLowerCase();
+      if (brandName.includes(searchTerm)) {
+        box.style.display = 'flex';
+      } else {
+        box.style.display = 'none';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

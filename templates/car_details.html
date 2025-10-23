@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ car.model }} - Premium Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/styles.css') }}" />
+     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  
+  <style>
+    body {
+      background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+      color: #f8f8f8;
+      font-family: 'Roboto', sans-serif;
+      min-height: 100vh;
+    }
+    
+
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="car-details-navbar" class="navbar">
+    <div class="container">
+      <a id="car-details-brand" class="navbar-brand" href="#">
+        <i class="fas fa-car me-2"></i>DreamWheels
+      </a>
+      {% if session.get('user_id') %}
+        <button id="profile" onclick="window.location.href='/profile'">
+            <i class="fa-solid fa-user"></i> Profile
+        </button>
+      
+    {% else %}
+        <a href="{{ url_for('login') }}" id="profile" style="text-decoration: none;">Login</a>
+    {% endif %}
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div id="car-details-container" class="container">
+    <a id="back-button" href="{{ url_for('browse_by_company', company_name=car.company) }}">
+      <i class="fas fa-arrow-left me-2"></i>Back to {{ car.company }} Cars
+    </a>
+    
+    <div class="row mt-4">
+      <div class="col-lg-6">
+        <img id="car-image" src="{{ url_for('static', filename=car.add_img) }}" alt="{{ car.model }}">
+      </div>
+      
+      <div class="col-lg-6">
+        <h1 id="car-title"><span>{{ car.company }}</span> {{ car.model }}</h1>
+        
+        <div id="status-badge" class="{{ 'status-available' if car.status == 'Available' else 'status-unavailable' }}">
+          {{ car.status }}
+        </div>
+        
+        <div class="car-specs-container">
+          <h3 class="specs-title">Vehicle Specifications</h3>
+          
+          <div class="spec-item">
+            <span class="spec-label"><i class="fas fa-tag me-2"></i>Model</span>
+            <span class="spec-value">{{ car.model }}</span>
+          </div>
+          
+          <div class="spec-item">
+            <span class="spec-label"><i class="fas fa-palette me-2"></i>Color</span>
+            <span class="spec-value">{{ car.color }}</span>
+          </div>
+          
+          <div class="spec-item">
+            <span class="spec-label"><i class="fas fa-car me-2"></i>Vehicle Type</span>
+            <span class="spec-value">{{ car.vehicle_type }}</span>
+          </div>
+          
+          <div class="spec-item">
+            <span class="spec-label"><i class="fas fa-gas-pump me-2"></i>Fuel Type</span>
+            <span class="spec-value">{{ car.fuel_type }}</span>
+          </div>
+        </div>
+        
+        <div id="price-tag">
+          Rs{{ car.dailyRentalRate }}<span id="price-note">/day</span>
+        </div>
+        
+      <div id="action-buttons">
+  {% if session.get('user_id') %}
+    <!-- Logged in → go to booking form -->
+    <a href="{{ url_for('show_booking_form', car_id=car.car_id) }}" id="rent-button" class="btn btn-primary">
+      <i class="fas fa-calendar-check me-2"></i>Rent Now
+    </a>
+  {% else %}
+    <!-- Not logged in ask to login or register -->
+    <a href="{{ url_for('login', next=url_for('show_booking_form', car_id=car.car_id)) }}" class="btn btn-warning me-2">
+      <i class="fas fa-sign-in-alt me-2"></i>Login to Book
+    </a>
+
+  {% endif %}
+
+  <a id="youtube-button" href="{{ car.YT_shot }}" target="_blank" class="btn btn-outline-light ms-2">
+    <i class="fab fa-youtube me-2"></i>Watch Video
+  </a>
+</div>
+      </div>
+    </div>
+    
+    <div id="features-section">
+      <h2 id="features-title">Premium Features</h2>
+      
+      <div class="feature-grid">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-tachometer-alt"></i>
+          </div>
+          <h4 class="feature-name">Performance</h4>
+          <p class="feature-desc">Powerful engine with exceptional acceleration and handling</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-couch"></i>
+          </div>
+          <h4 class="feature-name">Comfort</h4>
+          <p class="feature-desc">Luxurious interior with premium materials and ergonomic design</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h4 class="feature-name">Safety</h4>
+          <p class="feature-desc">Advanced safety features to protect you on the road</p>
+        </div>
+        
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-music"></i>
+          </div>
+          <h4 class="feature-name">Entertainment</h4>
+          <p class="feature-desc">State-of-the-art infotainment system with premium sound</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    
+  </script>
+</body>
+</html>

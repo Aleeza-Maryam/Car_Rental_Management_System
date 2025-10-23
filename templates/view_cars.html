@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="view-cars-page">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View All Cars | Dream Wheels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/styles.css') }}">
+</head>
+<body>
+    <div id="view-cars-container">
+        <header id="vc-header">
+            <h1 id="vc-title">Dream Wheels - Vehicle Inventory</h1>
+            <p>Complete list of all vehicles in our fleet</p>
+        </header>
+
+        <div id="vc-table-container">
+            <table id="vc-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Company</th>
+                        <th>Model</th>
+                        <th>Color</th>
+                        <th>Type</th>
+                        <th>Fuel</th>
+                        <th>Status</th>
+                        <th>Daily Rate</th>
+                        <th>Video</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for car in cars %}
+                    <tr>
+                        <td data-label="ID">{{ car.car_id }}</td>
+                        <td data-label="Company">{{ car.company }}</td>
+                        <td data-label="Model">{{ car.model }}</td>
+                        <td data-label="Color">{{ car.color }}</td>
+                        <td data-label="Type">{{ car.vehicle_type }}</td>
+                        <td data-label="Fuel">{{ car.fuel_type }}</td>
+                        <td data-label="Status">
+                            <span class="vc-status vc-status-{{ car.status.lower() }}">
+                                {{ car.status }}
+                            </span>
+                        </td>
+                        <td data-label="Daily Rate">Rs{{ car.dailyRentalRate }}</td>
+                        <td data-label="Video">
+                            {% if car.YT_shot %}
+                                <a href="{{ car.YT_shot }}" target="_blank" class="vc-yt-link">
+                                    <i class='bx bx-play-circle'></i> Watch
+                                </a>
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td data-label="Image">
+                            {% if car.add_img %}
+                                <img src="{{ url_for('static', filename=car.add_img) }}" 
+                                     alt="{{ car.company }} {{ car.model }}" 
+                                     class="vc-car-image">
+                            {% else %}
+                                <span class="vc-text-light">N/A</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="vc-back-btn">
+            <i class='bx bx-arrow-back'></i> Back to Dashboard
+        </a>
+    </div>
+</body>
+</html>

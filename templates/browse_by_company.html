@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ company }} Cars - Premium Selection</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/styles.css') }}" />
+     
+</head>
+<body id="browse-page">
+
+  <!-- Navbar -->
+  <nav id="browse-navbar" class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a id="browse-brand" class="navbar-brand" href="#"><i class="fas fa-car me-2"></i>DreamWheels</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="browse-nav-link nav-link" href="#"><i class="fas fa-home me-1"></i> Home</a></li>
+          <li class="nav-item"><a class="browse-nav-link nav-link active" href="#"><i class="fas fa-car me-1"></i> Cars</a></li>
+          <li class="nav-item"><a class="browse-nav-link nav-link" href="#"><i class="fas fa-info-circle me-1"></i> About</a></li>
+          <li class="nav-item"><a class="browse-nav-link nav-link" href="#"><i class="fas fa-phone me-1"></i> Contact</a></li>
+        </ul>
+      </div> -->
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="browse-hero">
+    <div class="container">
+      <h1 id="browse-title">{{ company }} Cars</h1>
+      <p id="browse-subtitle">Discover the premium selection of {{ company }} vehicles available for rental. Experience luxury, performance, and reliability.</p>
+      <div class="browse-stats-container">
+        <div class="browse-stat-item"><div class="browse-stat-number">{{ cars|length }}+</div><div class="browse-stat-label">Vehicles Available</div></div>
+        <div class="browse-stat-item"><div class="browse-stat-number">4.8<i class="fas fa-star ms-1" style="font-size:0.8em;"></i></div><div class="browse-stat-label">Customer Rating</div></div>
+        <div class="browse-stat-item"><div class="browse-stat-number">24/7</div><div class="browse-stat-label">Support</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Section -->
+  <div class="container">
+    <div id="filter-section">
+      <h3 id="filter-title"><i class="fas fa-filter me-2"></i>Filter Cars</h3>
+      
+      <div class="row">
+        <div class="col-md-3">
+          <div class="filter-group">
+            <label class="filter-label">Daily Rental Rate</label>
+            <input type="range" class="filter-range" id="price-range" min="0" max="10000000" step="10" value="500">
+            <div class="range-values">
+              <span>Rs0</span>
+              <span id="price-range-value">Rs500+</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-3">
+          <div class="filter-group">
+            <label class="filter-label">Vehicle Type</label>
+            <select class="filter-select" id="vehicle-type-filter">
+              <option value="">All Types</option>
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="Coupe">Coupe</option>
+              <option value="Convertible">Convertible</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="col-md-3">
+          <div class="filter-group">
+            <label class="filter-label">Fuel Type</label>
+            <select class="filter-select" id="fuel-type-filter">
+              <option value="">All Fuel Types</option>
+              <option value="Petrol">Petrol</option>
+              <option value="Diesel">Diesel</option>
+              <option value="Electric">Electric</option>
+              <option value="Hybrid">Hybrid</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="col-md-3">
+          <div class="filter-group">
+            <label class="filter-label">Color</label>
+            <select class="filter-select" id="color-filter">
+              <option value="">All Colors</option>
+              <option value="Black">Black</option>
+              <option value="White">White</option>
+              <option value="Silver">Silver</option>
+              <option value="Red">Red</option>
+              <option value="Blue">Blue</option>
+              <option value="Gray">Gray</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <div id="filter-buttons">
+        <button id="apply-filters">Apply Filters</button>
+        <button id="reset-filters">Reset Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cars -->
+  <div class="container">
+    <div class="row g-4" id="cars-container">
+      {% for car in cars %}
+      <div class="col-xl-4 col-md-6 car-item" 
+           data-price="{{ car.dailyRentalRate }}" 
+           data-vehicle-type="{{ car.vehicle_type }}" 
+           data-fuel-type="{{ car.fuel_type }}" 
+           data-color="{{ car.color }}">
+        <div class="browse-car-card">
+          <div class="position-relative">
+            <img src="{{ url_for('static', filename=car.add_img) }}" class="browse-car-img" alt="{{ car.model }}">
+            <div class="browse-car-badge">{{ car.status }}</div>
+          </div>
+          <div class="browse-card-body">
+            <h3 class="browse-car-title">{{ car.model }}</h3>
+            <div class="browse-car-details">
+              <div class="browse-car-detail"><i class="fas fa-car"></i> {{ car.vehicle_type }}</div>
+              <div class="browse-car-detail"><i class="fas fa-gas-pump"></i> {{ car.fuel_type }}</div>
+            </div>
+            <div class="browse-price">Rs{{ car.dailyRentalRate }}<span class="browse-price-note">/day</span></div>
+            <a href="{{ url_for('car_details', car_id=car.car_id) }}" class="browse-btn-details"><i class="fas fa-info-circle me-2"></i>View Details</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Footer -->
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Price range slider
+      const priceRange = document.getElementById('price-range');
+      const priceRangeValue = document.getElementById('price-range-value');
+      
+      priceRange.addEventListener('input', function() {
+        priceRangeValue.textContent = 'Rs' + this.value + '+';
+      });
+      
+      // Filter functionality
+      const applyFiltersBtn = document.getElementById('apply-filters');
+      const resetFiltersBtn = document.getElementById('reset-filters');
+      const carItems = document.querySelectorAll('.car-item');
+      
+      applyFiltersBtn.addEventListener('click', function() {
+        const maxPrice = parseInt(priceRange.value);
+        const vehicleType = document.getElementById('vehicle-type-filter').value;
+        const fuelType = document.getElementById('fuel-type-filter').value;
+        const color = document.getElementById('color-filter').value;
+        
+        let visibleCount = 0;
+        
+        carItems.forEach(function(car) {
+          const carPrice = parseInt(car.getAttribute('data-price'));
+          const carVehicleType = car.getAttribute('data-vehicle-type');
+          const carFuelType = car.getAttribute('data-fuel-type');
+          const carColor = car.getAttribute('data-color');
+          
+          const priceMatch = carPrice <= maxPrice;
+          const vehicleTypeMatch = !vehicleType || carVehicleType === vehicleType;
+          const fuelTypeMatch = !fuelType || carFuelType === fuelType;
+          const colorMatch = !color || carColor === color;
+          
+          if (priceMatch && vehicleTypeMatch && fuelTypeMatch && colorMatch) {
+            car.style.display = 'block';
+            visibleCount++;
+          } else {
+            car.style.display = 'none';
+          }
+        });
+        
+        // Show message if no results
+        const noResultsElement = document.getElementById('no-results-message');
+        if (visibleCount === 0) {
+          if (!noResultsElement) {
+            const noResults = document.createElement('div');
+            noResults.id = 'no-results-message';
+            noResults.className = 'no-results';
+            noResults.innerHTML = `
+              <i class="fas fa-search" style="font-size: 3rem; color: #ff7e29; margin-bottom: 20px;"></i>
+              <h3>No cars match your filters</h3>
+              <p>Try adjusting your search criteria</p>
+            `;
+            document.getElementById('cars-container').appendChild(noResults);
+          }
+        } else if (noResultsElement) {
+          noResultsElement.remove();
+        }
+      });
+      
+      // Reset filters
+      resetFiltersBtn.addEventListener('click', function() {
+        priceRange.value = 500;
+        priceRangeValue.textContent = 'Rs500+';
+        document.getElementById('vehicle-type-filter').value = '';
+        document.getElementById('fuel-type-filter').value = '';
+        document.getElementById('color-filter').value = '';
+        
+        carItems.forEach(function(car) {
+          car.style.display = 'block';
+        });
+        
+        const noResultsElement = document.getElementById('no-results-message');
+        if (noResultsElement) {
+          noResultsElement.remove();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

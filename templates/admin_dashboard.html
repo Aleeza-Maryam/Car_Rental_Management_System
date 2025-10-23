@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Dream Wheels</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.0.7/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/styles.css') }}" />
+</head>
+
+<body id="admin-dash-root" class="admin-dashboard">
+    <!-- Side Navigation -->
+    <nav id="dash-nav">
+        <div id="dash-logo">
+            <i class='bx bx-car'></i>
+            <span>Dream Wheels</span>
+        </div>
+
+        <a href="#" class="dash-nav-item active">
+            <i class='bx bx-book-open dash-nav-icon'></i>
+            <span>Active Bookings</span>
+        </a>
+
+        <a href="#" class="dash-nav-item">
+            <i class='bx bx-line-chart dash-nav-icon'></i>
+            <span>Revenue Chart</span>
+        </a>
+
+        <a href="{{ url_for('add_car') }}" class="dash-nav-item">
+            <i class='bx bx-plus-circle dash-nav-icon'></i>
+            <span>Add New Car</span>
+        </a>
+
+        <a href="{{ url_for('update_car_list') }}" class="dash-nav-item">
+            <i class='bx bx-edit dash-nav-icon'></i>
+            <span>Update Car</span>
+        </a>
+
+        <a href="{{ url_for('delete_car_list') }}" class="dash-nav-item">
+            <i class='bx bx-trash dash-nav-icon'></i>
+            <span>Delete Car</span>
+        </a>
+
+        <a href="{{ url_for('view_cars') }}" class="dash-nav-item">
+            <i class='bx bx-list-ul dash-nav-icon'></i>
+            <span>View All Cars</span>
+        </a>
+        <a href="{{ url_for('admin_view_bookings') }}" class="dash-nav-item">
+            <i class='bx bx-calendar stat-icon'></i>
+            <span>View All Bookings</span>
+        </a>
+ <a href="" class="dash-nav-item">
+    <i class='bx bx-calendar stat-icon'></i>
+    <span>Delete a Booking</span>
+</a>
+
+       </a>
+<a href="{{ url_for('view_feedbacks') }}" class="dash-nav-item">
+    <i class="fa-regular fa-comments"></i>
+    <span>Feedbacks</span>
+</a>
+
+
+        
+
+
+    </nav>
+
+    <!-- Main Content -->
+    <main id="dash-main">
+        <header id="dash-header">
+            <h1 id="dash-title">Dashboard Overview</h1>
+            <div id="dash-user">
+                <span>Admin</span>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=ff6b35&color=fff" alt="Admin"
+                    id="user-avatar">
+  <a id="logout-btn" href="{{ url_for('adminlogout') }}">
+        <i class="fas fa-sign-out-alt me-2"></i>Logout
+      </a>
+            </div>
+            
+            
+
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="dash-stats-grid">
+            <div class="dash-stat-card">
+                <i class='bx bx-car stat-icon'></i>
+                <div class="stat-value">{{ total_cars }}</div>
+                <div class="stat-label">Total Cars</div>
+            </div>
+
+            <div class="dash-stat-card">
+                <i class='bx bx-buildings stat-icon'></i>
+                <div class="stat-value">{{ total_companies }}</div>
+                <div class="stat-label">Companies</div>
+            </div>
+
+            <div class="dash-stat-card">
+                <i class='bx bx-calendar stat-icon'></i>
+                <div class="stat-value">{{ total_bookings }}</div>
+                <div class="stat-label">Bookings</div>
+            </div>
+
+            <div class="dash-stat-card">
+                <i class='bx bx-dollar stat-icon'></i>
+                <div class="stat-value">Rs{{ total_revenue }}</div>
+                <div class="stat-label">Revenue</div>
+            </div>
+        </div>
+
+        <!-- Recent Bookings -->
+        <section id="bookings-section">
+            <div class="section-header">
+                <h2 class="section-title">Recent Bookings</h2>
+                <a href="#" class="view-all-link">View All <i class='bx bx-chevron-right'></i></a>
+            </div>
+
+            <table class="dash-table">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Customer</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Pick Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in recent_bookings %}
+                    <tr>
+                        <td>#{{ booking.booking_id }}</td>
+                        <td class="customer-cell">
+                            <img src="https://ui-avatars.com/api/?name={{ booking.first_name }}&background=4299e1&color=fff"
+                                alt="{{ booking.first_name }}" class="customer-avatar">
+                            <span>{{ booking.first_name }}</span><br>
+                            <small>{{ booking.Email_id }}</small>
+                        </td>
+                        <td>Rs{{ booking.total_price }}</td>
+                        <td>
+                            {% if booking.status == 'Booked' %}
+                            <span class="status-badge status-active">Active</span>
+                            {% elif booking.status == 'Completed' %}
+                            <span class="status-badge status-completed">Completed</span>
+                            {% elif booking.status == 'Cancelled' %}
+                            <span class="status-badge status-cancelled">Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ booking.Pick_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+    </main>
+
+    <script>
+        // Simple animation trigger
+        document.addEventListener('DOMContentLoaded', function () {
+            const cards = document.querySelectorAll('.dash-stat-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100 + 300);
+            });
+        });
+    </script>
+</body>
+
+</html>

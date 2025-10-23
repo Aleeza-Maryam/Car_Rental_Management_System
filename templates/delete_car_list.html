@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="car-delete-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Cars | Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/styles.css') }}" />
+</head>
+<body class="car-delete-page">
+    <main class="car-delete-container">
+        <header class="car-delete-header">
+            <h1 class="car-delete-title">Delete Vehicles</h1>
+            <p>Select a vehicle to remove from the system</p>
+        </header>
+
+        <div class="car-delete-grid">
+            {% if cars %}
+                {% for car in cars %}
+                <article class="car-delete-card" id="car-{{ car.car_id }}">
+                    <div class="car-delete-image-wrapper">
+                        {% if car.add_img %}
+                            <img src="{{ url_for('static', filename=car.add_img) }}" 
+                                 class="car-delete-image" 
+                                 alt="{{ car.company }} {{ car.model }}">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='assets/img/default-car.jpg') }}" 
+                                 class="car-delete-image" 
+                                 alt="Default Car">
+                        {% endif %}
+                    </div>
+                    <div class="car-delete-content">
+                        <h2 class="car-delete-name">{{ car.company }} {{ car.model }}</h2>
+                        <div class="car-delete-specs">
+                            <div class="car-delete-spec">
+                                <span class="car-delete-spec-label">Color:</span>
+                                <span>{{ car.color }}</span>
+                            </div>
+                            <div class="car-delete-spec">
+                                <span class="car-delete-spec-label">Type:</span>
+                                <span>{{ car.vehicle_type }}</span>
+                            </div>
+                            <div class="car-delete-spec">
+                                <span class="car-delete-spec-label">Status:</span>
+                                <span>{{ car.status }}</span>
+                            </div>
+                            <div class="car-delete-spec">
+                                <span class="car-delete-spec-label">Rate:</span>
+                                <span>Rs{{ car.dailyRentalRate }}/day</span>
+                            </div>
+                        </div>
+                        <form method="POST" action="{{ url_for('delete_car') }}" 
+                              onsubmit="return confirm('Permanently delete this vehicle?');">
+                            <input type="hidden" name="car_id" value="{{ car.car_id }}">
+                            <button type="submit" class="car-delete-btn">
+                                Delete Vehicle
+                            </button>
+                        </form>
+                    </div>
+                </article>
+                {% endfor %}
+            {% else %}
+                <div class="car-delete-empty">
+                    <div class="car-delete-empty-icon">🚗</div>
+                    <h3>No Vehicles Available</h3>
+                    <p>There are no vehicles to display</p>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+     <a href="{{ url_for('admin_dashboard') }}" class="vc-back-btn">
+            <i class='bx bx-arrow-back'></i> Back to Dashboard
+        </a>
+</body>
+</html>
